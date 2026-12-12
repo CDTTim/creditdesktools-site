@@ -49,22 +49,38 @@ template="loan", wfs=False,
 related=["sba-7a-loan-calculator","dscr-calculator","mca-apr-calculator"],
 guide="""
 <h2>How a business term loan payment works</h2>
-<p>A term loan is repaid in equal monthly payments. Each payment covers that month's interest first, and whatever is left reduces the balance. Early payments are mostly interest; by the final year almost the whole payment goes to principal. The schedule above shows that shift year by year.</p>
-<p>Three inputs drive the payment: the amount borrowed, the annual interest rate, and the number of months. Stretching the term lowers the payment but raises total interest, often by more than people expect. On a $150,000 loan at 9.5%, moving from five to seven years cuts the payment by roughly $700 a month but adds several thousand dollars in interest.</p>
+<p>A term loan gives you a lump sum up front, which you repay in equal monthly payments over a set number of months. This is called amortization: each payment covers that month's interest first, and whatever is left reduces the balance, or principal. Because interest is charged on the balance still owed, early payments are mostly interest. As the balance falls, the interest portion shrinks and more of each payment goes to principal. By the final year almost the whole payment is principal. The schedule above shows that shift year by year.</p>
+<p>Three inputs drive the payment: the amount borrowed, the annual interest rate, and the number of months. The calculator divides the annual rate by 12 to get a monthly rate, then uses the standard amortization formula shown under "How it's calculated." It is the same formula banks use for fixed-rate term loans.</p>
+
+<h2>A worked example</h2>
+<p>Say a business borrows $150,000 at 9.5% for five years (60 months).</p>
+<ul>
+ <li><strong>Monthly payment:</strong> $3,150.28.</li>
+ <li><strong>Total of all payments:</strong> $3,150.28 × 60 = $189,016.75 (the calculator works from the unrounded payment, so the cents can differ slightly from multiplying by hand).</li>
+ <li><strong>Total interest:</strong> $189,016.75 − $150,000 = $39,016.75.</li>
+ <li><strong>Interest in year one:</strong> about $13,197. After twelve payments the balance is about $125,394, so only about $24,600 of the first $37,800 paid went to principal.</li>
+</ul>
+<p>Now stretch the same loan to seven years. The payment drops to $2,451.60, about $700 a month less. But total interest rises to $55,934.17, nearly $17,000 more than the five-year loan. The longer term buys breathing room in the monthly budget and costs real money over the life of the loan. A sensible approach is to choose the shortest term your cash flow can comfortably carry, with a cushion for a slow quarter.</p>
+<p>Rate changes matter too. The same five-year loan at 11.5% instead of 9.5% costs $3,298.89 a month, about $150 more. If your rate is variable, run that higher-rate scenario before you sign.</p>
 
 <h2>What the quote leaves out</h2>
-<p>The interest rate is not the whole cost. Lenders commonly add an origination fee, a packaging or documentation fee, and sometimes a prepayment penalty. If a fee is deducted from the loan proceeds, you pay interest on money you never receive. To compare offers fairly, ask each lender for the APR, which folds required fees into one annual rate.</p>
+<p>The interest rate is not the whole cost. Lenders commonly add an origination fee, a packaging or documentation fee, and sometimes a prepayment penalty. If a fee is deducted from the loan proceeds, you pay interest on money you never receive. To compare offers fairly, ask each lender for the APR (annual percentage rate), which folds required fees into one annual rate, and get every fee in writing.</p>
 <ul>
  <li><strong>Origination fee:</strong> usually a percentage of the loan, paid at closing or taken from proceeds.</li>
  <li><strong>Prepayment penalty:</strong> a charge for paying the loan off early. Ask whether it steps down over time.</li>
- <li><strong>Variable rate:</strong> if the rate floats with prime, your payment can change. Run this calculator at a rate one or two points higher to see the risk.</li>
+ <li><strong>Variable rate:</strong> if the rate floats with an index such as the prime rate, your payment can change. Run this calculator at a rate one or two points higher to see the risk.</li>
+ <li><strong>Balloon payment:</strong> some loans amortize over a long period but come due sooner, leaving a large balance to pay or refinance. This calculator assumes the loan pays off fully over the term you enter.</li>
 </ul>
 
 <h2>Can the business afford the payment?</h2>
-<p>Lenders answer that question with the debt service coverage ratio: cash flow available for debt divided by total annual debt payments. Most want at least 1.20x to 1.25x. Multiply the monthly payment above by 12, add your other loan payments, and run the <a href="/dscr-calculator/">DSCR calculator</a> before you apply. If the ratio comes up short, a longer term or a smaller amount is easier to fix now than after a decline.</p>
+<p>Lenders answer that question with the debt service coverage ratio (DSCR): cash flow available for debt payments divided by total annual debt payments. Many lenders look for at least 1.20x to 1.25x, though each sets its own minimum. Multiply the monthly payment above by 12, add your other loan payments, and run the <a href="/dscr-calculator/">DSCR calculator</a> before you apply.</p>
+<p>In the example, the five-year loan costs $37,803 a year. If the business has $60,000 of annual cash flow available for debt and no other loans, its DSCR is about 1.59x. If it already pays $15,000 a year on an equipment loan, total debt service is about $52,800 and DSCR falls to about 1.14x, below most lenders' minimum. Switching to the seven-year term brings annual payments down to about $29,400 and DSCR back up to about 1.35x. If the ratio comes up short, a longer term or a smaller amount is easier to fix before you apply than after a decline.</p>
 
 <h2>Using the schedule</h2>
-<p>The interest column matters for taxes and budgeting. Business loan interest is generally deductible as a business expense, so your accountant will want the annual interest figure. The ending balance column tells you what it would take to pay the loan off or refinance at the end of any year.</p>
+<p>The interest column matters for taxes and budgeting. Business loan interest is generally deductible as a business expense, so your tax preparer will want the annual interest figure. The principal column shows how much of the debt you actually retired each year, which is the number that affects your balance sheet. The ending balance column tells you roughly what it would take to pay the loan off or refinance at the end of any year, before any prepayment penalty.</p>
+
+<h2>Before you apply</h2>
+<p>Lenders will usually ask for two or three years of business tax returns, year-to-date financial statements, a list of your current debts, and a short explanation of what the money is for. Having the payment, total interest and DSCR worked out ahead of time shows that you understand the loan you are asking for, and it makes the conversation faster.</p>
 """,
 faqs=[
  ("How do I calculate a business loan payment?","Use the standard amortization formula: payment equals the loan amount times the monthly rate, divided by one minus one plus the monthly rate raised to the negative number of months. The calculator does this for you and shows the result as you type."),
@@ -105,21 +121,35 @@ guide="""
  <li>One-time expenses with documentation, such as a legal settlement</li>
  <li>Owner compensation above a market salary, in some cases</li>
 </ul>
-<p>Some lenders then subtract owner draws, taxes not already deducted, or maintenance capital spending. Be conservative: if an add-back needs a long explanation, assume the lender won't count it.</p>
+<p>Some lenders then subtract owner draws, taxes not already deducted, or maintenance capital spending (the equipment purchases needed just to keep operating). Be conservative: if an add-back needs a long explanation, assume the lender won't count it. Lenders usually work from tax returns or year-end financial statements, so the figures you use here should tie to those documents.</p>
 
 <h2>What counts as debt service</h2>
-<p>Include every required principal and interest payment for the next twelve months: term loans, equipment loans, vehicle loans, SBA loans, and the new loan you are requesting. Lines of credit are often included at an assumed payment even if you only pay interest. Leases may be included too. Leaving debts out only means the lender finds them later.</p>
+<p>Debt service means every required principal and interest payment for the next twelve months: term loans, equipment loans, vehicle loans, SBA loans, and the new loan you are requesting. Lines of credit are often included at an assumed payment even if you only pay interest. Leases may be included too. Leaving debts out only means the lender finds them later, on your credit report or in your bank statements.</p>
+
+<h2>A worked example</h2>
+<p>A business reports net income of $95,000. Its tax return shows $30,000 of depreciation and $15,000 of interest expense, and it paid a documented one-time $10,000 legal settlement. Adding those back gives cash flow available for debt of $150,000.</p>
+<p>The business already pays $30,000 a year on an equipment loan. On existing debt alone its DSCR is $150,000 ÷ $30,000 = 5.00x, which looks very strong. Now the owner asks for a $600,000 loan at 9% to buy equipment and expand. The lender's minimum is 1.25x.</p>
+<ul>
+ <li><strong>Seven-year term:</strong> the new payment is $9,653.45 a month, or $115,841 a year. Total debt service is $145,841, and DSCR is $150,000 ÷ $145,841 = 1.03x. Cash flow barely covers the payments. Most lenders would decline.</li>
+ <li><strong>Ten-year term:</strong> the payment drops to $7,600.55 a month, or $91,207 a year. Total debt service is $121,207 and DSCR is 1.24x, just under the 1.25x minimum.</li>
+ <li><strong>Largest loan at 1.25x:</strong> at 1.25x, $150,000 of cash flow supports $150,000 ÷ 1.25 = $120,000 of total debt service. Subtract the existing $30,000 and $90,000 a year, or $7,500 a month, is left for the new loan. Over ten years at 9% that payment supports a loan of about $592,000.</li>
+</ul>
+<p>So a $590,000 loan over ten years (DSCR about 1.25x) would meet the target, while the original request would not. The same business could also close the gap with a modest down payment, or by documenting another add-back the lender accepts. Running these scenarios before you apply lets you ask for a loan the numbers support.</p>
 
 <h2>Global DSCR</h2>
-<p>For small businesses, the owner usually guarantees the loan, so the lender also runs a global DSCR. That combines the business's cash flow with the owner's personal income, then divides by business debt plus personal obligations like a mortgage and car payments. A healthy business can still fail a global test if the owner's personal debt is heavy.</p>
+<p>For small businesses, the owner usually guarantees the loan, so the lender also runs a global DSCR. That combines the business's cash flow with the owner's personal income, then divides by business debt plus personal obligations like a mortgage, car payments and credit card minimums. A healthy business can still fail a global test if the owner's personal debt is heavy, and a strong personal picture can sometimes support a business that is close to the line. Lenders typically gather this from a personal financial statement and personal tax returns.</p>
 
 <h2>How to improve a weak DSCR</h2>
 <ol>
  <li><strong>Lengthen the term.</strong> A 10-year loan has a much lower annual payment than a 5-year loan of the same size.</li>
  <li><strong>Borrow less.</strong> Use the maximum loan figure above as your ceiling.</li>
+ <li><strong>Put more money down.</strong> An equity injection reduces the loan and the payment.</li>
  <li><strong>Refinance expensive debt.</strong> Rolling a short, high-payment loan into the new one can raise the ratio.</li>
  <li><strong>Document add-backs.</strong> Clean books with clear support let the lender count cash flow they would otherwise ignore.</li>
 </ol>
+
+<h2>Limits of a single number</h2>
+<p>DSCR looks backward at historical cash flow and forward at proposed debt. Lenders also weigh the trend across several years, collateral, the owner's credit and experience, and how much cash the business keeps on hand. A ratio that clears the minimum does not guarantee approval, and one that falls slightly short is not always the end of the conversation. Treat this calculator as a way to prepare, not a prediction of a lender's decision.</p>
 """,
 faqs=[
  ("What is a good DSCR?","Most lenders want at least 1.20x to 1.25x. Above 1.50x is considered strong. Below 1.00x means cash flow does not cover the payments."),
@@ -205,7 +235,18 @@ guide="""
  <li><strong>Fees are charged by period, rounded up.</strong> If your customer pays on day 31 of a 30-day period, you usually pay for two full periods.</li>
  <li><strong>The rate is per month, not per year.</strong> 2.5% every 30 days is about 30% a year before the other two effects.</li>
 </ul>
-<p>The effective annual rate above puts the cost on the same footing as a loan APR so you can compare honestly.</p>
+<p>The effective annual rate above puts the cost on the same footing as a loan APR so you can compare honestly. It divides the fee by the cash you actually received, then scales that to a 365-day year based on how long the money was out.</p>
+
+<h2>A worked example</h2>
+<p>You factor a $25,000 invoice. The factor advances 85%, charges 2.5% per 30 days, and your customer pays in 45 days.</p>
+<ul>
+ <li><strong>Cash advanced today:</strong> $25,000 × 85% = $21,250.</li>
+ <li><strong>Fee periods:</strong> 45 days ÷ 30 = 1.5, rounded up to 2 periods.</li>
+ <li><strong>Factoring fee:</strong> $25,000 × 2.5% × 2 = $1,250.</li>
+ <li><strong>Rebate when your customer pays:</strong> $25,000 − $21,250 − $1,250 = $2,500.</li>
+ <li><strong>Effective annual rate:</strong> $1,250 ÷ $21,250 × 365 ÷ 45 = about 47.7%.</li>
+</ul>
+<p>The quote said 2.5%. The real cost, stated on the same basis as a loan, is close to 48% a year. Timing moves the number a great deal. If the same customer pays in exactly 30 days, you pay one period, $625, and the effective rate is about 35.8%. If they pay on day 61, a third period kicks in: the fee becomes $1,875, the rebate shrinks to $1,875, and the effective rate rises to about 52.8%. Before you sign, run the calculator with the days your customers actually take to pay, not the days on the invoice.</p>
 
 <h2>Read the agreement for these terms</h2>
 <ul>
@@ -213,10 +254,13 @@ guide="""
  <li><strong>Minimum volume:</strong> some agreements charge you if you factor less than a set amount each month.</li>
  <li><strong>Extra fees:</strong> application, due diligence, wire, lockbox and termination fees all add to the true cost.</li>
  <li><strong>Notification:</strong> your customers will usually be told to pay the factor directly.</li>
+ <li><strong>Fee structure:</strong> some factors charge a flat fee, others charge in shorter periods such as 10 or 15 days, and some charge daily. Enter the period the agreement uses.</li>
+ <li><strong>Term and exit:</strong> check how long the agreement runs, how much notice you must give to leave, and whether the factor holds a lien on all your receivables.</li>
 </ul>
 
 <h2>When factoring makes sense</h2>
 <p>Factoring can be worth the cost when it lets you take orders you would otherwise turn down, or when the alternative is a merchant cash advance. It is expensive as a permanent solution. If your customers routinely pay late, start by checking your <a href="/dso-calculator/">days sales outstanding</a> and tightening collections, which frees cash at no cost. Once you have steady receivables and clean books, an asset-based line of credit is usually far cheaper.</p>
+<p>A practical test: compare the factoring fee on a typical month's invoices to the gross profit those invoices earn. In the example above, $1,250 of fees on a $25,000 invoice is 5% of the sale. If your gross margin on that sale is 25%, factoring takes a fifth of your profit. That can be a fair price for cash today, but it should be a deliberate choice, made with the numbers in front of you.</p>
 """,
 faqs=[
  ("What is a typical factoring rate?","Fees commonly run from about 1% to 5% per 30 days, depending on volume, your customers' credit and how quickly they pay."),
@@ -303,6 +347,22 @@ guide="""
 
 <h2>How this calculator finds the true APR</h2>
 <p>It takes the cash you actually receive (the advance minus any fees taken out up front), the fixed payment, and the number of payments needed to reach the payback. It then solves for the interest rate that makes that stream of payments equal to the cash received, the same method used to calculate a loan's APR, and annualizes it. Triple-digit results are common for MCAs.</p>
+<p>Two things the factor rate hides are captured here. First, fees taken out of the funding mean you receive less cash but still repay the full payback. Second, the speed of repayment: the same factor rate costs far more per year if it is repaid in four months than in twelve.</p>
+
+<h2>A worked example</h2>
+<p>A business is offered a $50,000 advance at a 1.35 factor rate, with $1,500 in fees deducted from the funding and daily debits of $535.71 on business days.</p>
+<ul>
+ <li><strong>Total payback:</strong> $50,000 × 1.35 = $67,500.</li>
+ <li><strong>Cash actually received:</strong> $50,000 − $1,500 = $48,500.</li>
+ <li><strong>Total cost:</strong> $67,500 − $48,500 = $19,000.</li>
+ <li><strong>Number of payments:</strong> $67,500 ÷ $535.71 = about 126 daily debits. (The calculator shows 127 because the last debit is a few cents.)</li>
+ <li><strong>Payoff time:</strong> at about 252 business days a year, 126 payments is roughly six months.</li>
+ <li><strong>True APR:</strong> the daily rate that makes 126 payments of $535.71 worth $48,500 today is about 0.55%. Multiplied by 252 business days, that is roughly 140% a year.</li>
+</ul>
+<p>The quote said 1.35. The cost, stated as an annual rate, is about 140%. If the same payback were collected in 26 weekly payments of about $2,596 instead, the true APR would still be roughly 136%. If the payment were set so the advance took twelve months to repay, the APR would fall sharply, though the dollar cost would be exactly the same $19,000. That is why the payment amount and frequency matter as much as the factor rate.</p>
+
+<h2>Daily payments and your cash flow</h2>
+<p>A fixed daily debit comes out whether sales were strong or slow that day. In the example, $535.71 a business day is about $2,679 a week, or roughly $11,250 a month. Before signing, compare that figure to the cash your business has left over in a typical month after payroll, rent, suppliers and taxes. Some agreements adjust payments to a percentage of card sales instead, which eases slow periods but can stretch repayment. Read how and when the provider will reconcile payments to actual sales.</p>
 
 <h2>Paying it off early usually doesn't save money</h2>
 <p>With a loan, paying early cuts the interest. With most MCAs, the payback amount is fixed, so paying early only raises the effective rate. Some providers offer an early payoff discount; ask for it in writing before you sign.</p>
